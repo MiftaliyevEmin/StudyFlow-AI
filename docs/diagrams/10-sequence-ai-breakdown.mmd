@@ -1,0 +1,22 @@
+sequenceDiagram
+    participant S as Student
+    participant U as React UI
+    participant A as FastAPI / AIService
+    participant D as Database
+    participant G as Gemini API
+    S->>U: Select own assignment
+    U->>A: POST /tasks/{id}/breakdown
+    A->>D: Check owner; load task
+    D-->>A: Task data
+    A->>G: Prompt + JSON response format
+    G-->>A: Response or failure
+    alt Valid output
+    A->>D: Store Gemini suggestion (unsaved)
+    else Timeout / invalid output / missing key
+    A->>D: Store labeled fallback (unsaved)
+    end
+    A-->>U: 201 suggestion + source / warning
+    U-->>S: Show steps; save or discard
+    S->>U: Save or discard
+    U->>A: PUT save / DELETE suggestion
+    A->>D: Update saved or delete

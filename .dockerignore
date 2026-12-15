@@ -1,0 +1,14 @@
+.env
+.venv
+.git
+**/__pycache__
+**/node_modules
+**/.pytest_cache
+*.db
+*.db-*
+.studyflow-mode
+.studyflow-processes
+*.log
+VERIFICATION_REPORT.txt
+
+VERIFICATION_OFFLINE.txt

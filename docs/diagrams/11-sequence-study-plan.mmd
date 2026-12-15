@@ -1,0 +1,19 @@
+sequenceDiagram
+    participant S as Student
+    participant U as React UI
+    participant A as FastAPI / AIService
+    participant D as Database
+    participant G as Gemini API
+    S->>U: Enter available minutes
+    U->>A: POST /study-plans
+    A->>D: Read own unfinished tasks
+    D-->>A: Task list
+    alt No tasks or invalid budget
+    A-->>U: 400 error
+    else Valid tasks and time
+    A->>G: Prompt with tasks + minutes
+    G-->>A: JSON or error
+    A->>D: Store validated plan or fallback
+    A-->>U: 201 plan; source and warning
+    U-->>S: Display optional study schedule
+    end

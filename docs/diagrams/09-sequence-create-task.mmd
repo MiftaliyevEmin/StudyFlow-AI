@@ -1,0 +1,18 @@
+sequenceDiagram
+    participant S as Student
+    participant U as React UI
+    participant A as FastAPI
+    participant D as Database
+    S->>U: Enter title, course, date, priority
+    U->>A: POST /tasks + bearer JWT
+    A->>D: Load user and check course ownership
+    D-->>A: User and course / not found
+    alt Valid input and authorized
+    A->>D: INSERT task; COMMIT
+    D-->>A: Stored task
+    A-->>U: 201 Created + task envelope
+    U-->>S: Show assignment
+    else Invalid fields / inaccessible course
+    A-->>U: 400 validation / 404 not found
+    U-->>S: Show error; no task created
+    end

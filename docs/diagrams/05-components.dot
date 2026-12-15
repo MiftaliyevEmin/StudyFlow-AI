@@ -1,0 +1,4 @@
+digraph G {
+graph [bgcolor="white",pad=.28,nodesep=.42,ranksep=.62,fontname="DejaVu Sans",fontsize=18]; node [shape=box,style="rounded,filled",fillcolor="#edf5f2",color="#83a79c",fontname="DejaVu Sans",fontsize=12,margin=".17,.11"]; edge [fontname="DejaVu Sans",fontsize=10,color="#55766f",arrowsize=.7];
+rankdir=TB; ui [label="Presentation\nfrontend/src/app.js"]; api [label="REST controllers\nmain.py"]; schema [label="DTO validation\nschemas.py"]; security [label="Authentication\nsecurity.py"]; ai [label="AI adapter\nai.py"]; storage [label="Persistence\ndb.py"]; monitor [label="Monitoring\nmonitor.py"]; ext [label="Gemini",fillcolor="#f2ebfa"]; tg [label="Telegram",fillcolor="#f2ebfa"]; db [shape=cylinder,label="SQL database",fillcolor="#eaf0fa"]; ui -> api; api -> {schema security ai storage}; security -> storage; ai -> schema; ai -> storage; ai -> ext; monitor -> storage; monitor -> api [label="health check"]; monitor -> tg; storage -> db;
+}
