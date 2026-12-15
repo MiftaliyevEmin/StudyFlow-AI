@@ -1,0 +1,12 @@
+{
+  "tailwind": "3.4.17",
+  "react": "18.3.1",
+  "files": {
+    "src/tailwind.css": "15a7b5c72d7b8efb53d2cbbf7a944d35a86ce38bbe8c9706520d354e03854689",
+    "src/tailwind.input.css": "0e5844ec75de2fb4a76097b26bb624bf8f9d9cf59f6d947855b743dd25f920fb",
+    "src/app.js": "bcb1a8b8c0d3a8a9003ce6feee442c9cf2a0b00cc6894c86b6d53254f75ba5c7",
+    "tailwind.config.js": "ac69e1ef65da5ed0116ff953127c5d5bbbb16dc56c2a951b7f356a775266dc9a",
+    "vendor/react.production.min.js": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd",
+    "vendor/react-dom.production.min.js": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+  }
+}
