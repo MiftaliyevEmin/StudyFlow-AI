@@ -112,6 +112,7 @@ Git shortlog through the December 15 documentation update (from `git shortlog -s
 
 ```text
      4  Emin Miftaliyev
+     2 Asoev Muhammadrabboni
 ```
 
 See [Contributors](CONTRIBUTORS.md) for the team's proposal work.
