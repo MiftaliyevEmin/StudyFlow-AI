@@ -6,6 +6,8 @@ if not exist ".venv\Scripts\python.exe" (
   pause
   exit /b 1
 )
+
 set "PYTHONPATH=backend"
 ".venv\Scripts\python.exe" scripts\verify_project.py --offline
 pause
+
